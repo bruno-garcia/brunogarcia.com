@@ -5,6 +5,12 @@ hideMeta: true
 ShowBreadCrumbs: false
 ---
 
+## [sailing.day](https://sailing.day)
+
+Day sailing on San Francisco Bay: post a day sail, find crew, and log the miles when you're back at the dock. In progress.
+
+[sailing.day](https://sailing.day)
+
 ## [Code Review Trends](https://github.com/bruno-garcia/code-review-trends)
 
 Analytics and insights into code review activity across GitHub repositories. See how teams review code over time.
