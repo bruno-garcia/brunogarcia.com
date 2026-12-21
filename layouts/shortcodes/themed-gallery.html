@@ -1,0 +1,53 @@
+{{- /*
+  A sideways-scrolling gallery of theme-aware screenshots.
+
+  Usage, one image per line: the base name of a pair of files in the page bundle
+  (<name>-light.<ext> and <name>-dark.<ext>), then " | " and a caption.
+
+    {{< themed-gallery >}}
+    site-products | Review volume for every product
+    site-orgs | Organizations using AI review
+    {{< /themed-gallery >}}
+
+  Each slide links to its full-size image, so a click opens it.
+*/ -}}
+{{- $id := printf "gallery-%d" .Ordinal -}}
+<div class="themed-gallery" id="{{ $id }}">
+  <button type="button" class="themed-gallery-nav prev" aria-label="Previous screenshot" data-dir="-1">‹</button>
+  <div class="themed-gallery-track" tabindex="0" aria-label="Screenshots, scroll sideways">
+    {{- range split (trim .Inner "\n ") "\n" }}
+    {{- $line := trim . " " }}
+    {{- if $line }}
+    {{- $parts := split $line "|" }}
+    {{- $name := trim (index $parts 0) " " }}
+    {{- $caption := "" }}
+    {{- if gt (len $parts) 1 }}{{ $caption = trim (index $parts 1) " " }}{{ end }}
+    {{- $light := $.Page.Resources.GetMatch (printf "%s-light.*" $name) }}
+    {{- $dark := $.Page.Resources.GetMatch (printf "%s-dark.*" $name) }}
+    {{- if not $light }}{{ errorf "themed-gallery: %s-light.* not found in page bundle" $name }}{{ end }}
+    {{- if not $dark }}{{ errorf "themed-gallery: %s-dark.* not found in page bundle" $name }}{{ end }}
+    <figure class="themed-gallery-slide">
+      <a class="img-light" href="{{ $light.RelPermalink }}" target="_blank" rel="noopener">
+        <img src="{{ $light.RelPermalink }}" alt="{{ $caption }}" loading="lazy">
+      </a>
+      <a class="img-dark" href="{{ $dark.RelPermalink }}" target="_blank" rel="noopener">
+        <img src="{{ $dark.RelPermalink }}" alt="{{ $caption }}" loading="lazy">
+      </a>
+      {{- with $caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+    {{- end }}
+    {{- end }}
+  </div>
+  <button type="button" class="themed-gallery-nav next" aria-label="Next screenshot" data-dir="1">›</button>
+</div>
+<script>
+  (function () {
+    var root = document.getElementById("{{ $id }}");
+    var track = root.querySelector(".themed-gallery-track");
+    root.querySelectorAll(".themed-gallery-nav").forEach(function (button) {
+      button.addEventListener("click", function () {
+        track.scrollBy({ left: Number(button.dataset.dir) * track.clientWidth, behavior: "smooth" });
+      });
+    });
+  })();
+</script>

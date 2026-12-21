@@ -6,7 +6,7 @@ tags: ["AI", "Code Review", "GitHub", "Open Source"]
 author: "Bruno Garcia"
 showToc: true
 TocOpen: false
-draft: true
+draft: false
 hidemeta: true
 comments: false
 type: posts
@@ -30,6 +30,14 @@ resources:
 - src: 'site-status-light.png'
 - src: 'site-org-dotnet-dark.png'
 - src: 'site-org-dotnet-light.png'
+- src: 'site-products-light.png'
+- src: 'site-products-dark.png'
+- src: 'site-orgs-light.png'
+- src: 'site-orgs-dark.png'
+- src: 'site-repos-light.png'
+- src: 'site-repos-dark.png'
+- src: 'site-org-light.png'
+- src: 'site-org-dark.png'
 - src: 'code-review-trends-broken-tweet.jpg'
 - src: 'light-table-reviews.jpg'
 - src: 'dark-table-reviews.png'
@@ -68,6 +76,15 @@ CodeRabbit was first to market. It took 14 months to go from 100 reviews a week 
 The site also showed which tools were used by which organizations, and the volume. In this example you can see `dotnet`, home to [NuGet Trends](https://nugettrends.com), the first trends site I built. Since it's part of Microsoft, no surprise GitHub Copilot has pretty much a monopoly.
 
 {{< themed-img light="site-org-dotnet-light.png" dark="site-org-dotnet-dark.png" alt="The dotnet organization on Code Review Trends: 107 repos, 12.9K pull requests with AI review, almost all by GitHub Copilot" >}}
+
+The site had a lot more than that. A few other pages, as of February 2026:
+
+{{< themed-gallery >}}
+site-products | Weekly review volume for all 28 products
+site-orgs | Organizations using AI code review, by GitHub stars
+site-repos | Repositories using AI code review, by GitHub stars
+site-org | Microsoft's AI code review activity
+{{< /themed-gallery >}}
 
 ## The data source fell apart
 

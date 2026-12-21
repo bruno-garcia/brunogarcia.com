@@ -131,3 +131,68 @@ pre[class*="language-"] {
     animation-duration: 0.45s;
     animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
+
+/* themed-gallery shortcode: screenshots that scroll sideways, one per view, with arrow buttons. */
+.themed-gallery {
+  position: relative;
+  margin: 24px 0;
+}
+
+.themed-gallery-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 8px;
+}
+
+.themed-gallery-slide {
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.post-content .themed-gallery-slide a {
+  box-shadow: none;
+}
+
+.post-content .themed-gallery-slide img {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.post-content .themed-gallery-slide figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.9em;
+  font-weight: normal;
+  color: var(--secondary);
+}
+
+.themed-gallery-nav {
+  position: absolute;
+  top: calc(50% - 24px);
+  transform: translateY(-50%);
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--entry);
+  color: var(--primary);
+  font-size: 22px;
+  line-height: 32px;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.themed-gallery-nav:hover {
+  opacity: 1;
+}
+
+.themed-gallery-nav.prev { left: 8px; }
+.themed-gallery-nav.next { right: 8px; }
