@@ -51,7 +51,7 @@ I'm shutting down [Code Review Trends](https://codereviewtrends.com). This post 
 
 In late 2025 I got involved in AI code review at Sentry, as part of [Seer](https://sentry.io/product/seer/). Internally, we tracked how developers reacted to our bot's comments, the sentiment of their replies, and, most importantly, a **fix rate**: how often the commits after one of our comments addressed the bug we raised.
 
-In my spare time I wanted a tracker anyone could use, built on public data. So I built Code Review Trends on top of [GH Archive](https://www.gharchive.org/), which records public GitHub events, plus direct calls to the GitHub API for details on each repo and pull request.
+In my spare time I wanted to build a general tracker anyone could use, built on public data. So I built Code Review Trends on top of [GH Archive](https://www.gharchive.org/), which records public GitHub events, plus direct calls to the GitHub API for details on each repo and pull request.
 
 ## What the data showed
 
@@ -89,17 +89,15 @@ Every job ran. The GitHub API calls were based on the data from GH Archive, so e
 
 ## What the numbers don't tell you
 
-**Not everything shows up.** Some bots post a clean review as a CI check, which never appears as a review. And some things count as reviews that really aren't, like quota warnings or a bot reviewing again on every push.
+Not everything shows up. Some bots post a clean review as a CI check, which never appears as a review. And some things count as reviews that really aren't, like quota warnings or a bot reviewing again on every push.
 
-**Every number needs a caveat.** The site had plenty of metrics per product: reviews, comments, reactions, repos, orgs. Most needed a footnote. More comments doesn't mean better reviews. Some bots post a walkthrough or an architecture summary on every pull request, which in my opinion is mostly noise. I preferred Seer's focus on finding bugs, but I'm biased.
-
-To be fair, reading a huge AI-generated pull request line by line on GitHub is hard, and tools trying to make that easier make sense. I'm just not sure review summaries or rewritten PR descriptions are the answer. They feel like a band-aid until GitHub, or a competing product like Linear or Cursor, comes up with a better way to review code.
+Every number needs a caveat. The site had plenty of metrics per product: reviews, comments, reactions, repos, orgs. Most needed a footnote. More comments doesn't mean better reviews. Some bots post a walkthrough or an architecture summary on every pull request, which in my opinion is mostly noise. I preferred Seer's focus on finding bugs, but I'm biased. So to be fair, reading a huge AI-generated pull request line by line on GitHub is hard, and tools trying to make that easier make sense. I'm just not sure review summaries or rewritten PR descriptions are the answer. They feel like a band-aid until GitHub, or a competing product like Linear or Cursor, comes up with a better way to review code.
 
 And incomplete data does more harm than good. A falling chart looks the same whether usage dropped or the data went missing. This is the site's comparison table. Lots of numbers, and the Growth column shows every big product shrinking, which was the missing data, not real usage:
 
 {{< themed-img light="light-table-reviews.jpg" dark="dark-table-reviews.png" alt="The Code Review Trends detailed comparison table, with around 25 metrics per product and negative growth for most large products" >}}
 
-**Fix rate is the number that matters.** If a review is meant to change the pull request, the real question is whether the author acted on it. That's the fix rate I mentioned earlier. It's also the hardest to get. No event says "this commit addressed that comment". You'd have to read the commits that follow each comment and have a model judge whether they fixed the issue. At this scale that's an ongoing inference bill, which is hard to justify on a hobby project. But the main reason was data quality: with the basic counts already inaccurate, it didn't make sense to build on top of them.
+Fix rate is the number that matters. If a review is meant to change the pull request, the real question is whether the author acted on it. That's the fix rate I mentioned earlier. It's also the hardest to get. No event says "this commit addressed that comment". You'd have to read the commits that follow each comment and have a model judge whether they fixed the issue. At this scale that's an ongoing inference bill, which is hard to justify on a hobby project. But the main reason was data quality: with the basic counts already inaccurate, it didn't make sense to build on top of them.
 
 ## Why shut it down
 
@@ -109,8 +107,6 @@ Before turning it off, I made the code and data public, with every known gap doc
 
 ## What's next
 
-Code review, and how we collaborate on code in general, is going to change a lot. I'm curious to keep an eye on how it evolves.
+I'm now focused on other parts of Seer, but a lot of what we learned working on AI code review carries over. At Sentry, the engineering team has mostly moved to [Warden](https://github.com/getsentry/warden), an open-source review tool built in-house.
 
-As for me, I'm now focused on other parts of Seer, but a lot of what we learned working on AI code review carries over. At Sentry, the engineering team is putting its effort into [Warden](https://github.com/getsentry/warden), an open-source review tool built in-house.
-
-Code's on [GitHub](https://github.com/bruno-garcia/code-review-trends) and the data's on [Hugging Face](https://huggingface.co/datasets/bruno-garcia/code-review-trends) if you'd like to dig in.
+If you want to dig in, the code's on [GitHub](https://github.com/bruno-garcia/code-review-trends) and the data's on [Hugging Face](https://huggingface.co/datasets/bruno-garcia/code-review-trends).
