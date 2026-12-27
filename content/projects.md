@@ -11,17 +11,17 @@ Day sailing on San Francisco Bay: post a day sail, find crew, and log the miles 
 
 [sailing.day](https://sailing.day)
 
-## [Code Review Trends](https://github.com/bruno-garcia/code-review-trends)
-
-Analytics and insights into code review activity across GitHub repositories. See how teams review code over time.
-
-[codereviewtrends.com](https://codereviewtrends.com)
-
 ## [NuGet Trends](https://github.com/NuGetTrends/nuget-trends)
 
-Historical download statistics for NuGet packages. Compare .NET library adoption over time with data going back to 2013.
+Historical download statistics for NuGet packages, with data going back to 2013. Compare .NET library and target framework (TFM) adoption over time, and see which packages are trending. Live since 2019.
 
 [nugettrends.com](https://nugettrends.com)
+
+## [Code Review Trends](https://github.com/bruno-garcia/code-review-trends)
+
+Analytics and insights into code review activity across GitHub repositories. See how teams review code over time. This project was wound down in December 2026; the [blog post](/posts/2026/code-review-trends/) covers why, and the code and data remain public.
+
+[codereviewtrends.com](https://codereviewtrends.com)
 
 ## [Sentry .NET SDK](https://github.com/getsentry/sentry-dotnet)
 
