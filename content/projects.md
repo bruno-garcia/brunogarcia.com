@@ -7,7 +7,7 @@ ShowBreadCrumbs: false
 
 ## [sailing.day](https://sailing.day)
 
-Day sailing on San Francisco Bay: post a day sail, find crew, and log the miles when you're back at the dock. In progress.
+San Francisco Bay for sailors: the wind, current and tides for today on a map, the marinas and yacht clubs, the races, and a logbook for your own sails. It started as a personal logbook; the [blog post](/posts/2026/sailing-day/) covers how it grew. Live since December 2026.
 
 [sailing.day](https://sailing.day)
 
