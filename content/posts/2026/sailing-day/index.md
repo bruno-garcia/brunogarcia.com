@@ -9,6 +9,12 @@ draft: false
 hidemeta: true
 comments: false
 type: posts
+cover:
+    image: "bay-today-light.webp"
+    imageDark: "bay-today-dark.webp"
+    relative: true
+    hiddenInSingle: true
+    alt: "The front page of sailing.day playing an evening forward: wind and current around the Golden Gate, with a red patch where the wind blows against the ebb"
 ---
 
 This summer I moved to the San Francisco Bay Area. By October, after a lot of moving, unpacking and chores I was finally getting out on the water. After the second regatta I really missed a logbook, built for my wants and needs (it must have a map!).
